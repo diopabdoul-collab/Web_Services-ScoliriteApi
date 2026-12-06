@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: ept-scolarite-api
+  datasource:
+#    url: jdbc:mysql://localhost:3306/milia_scolarite
+#    username: ${DB_USER}
+#    password: ${DB_PASSWORD}
+    url: jdbc:mysql://localhost:3306/${DB_NAME:milia_scolarite}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:${DB_PWD:}}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+
+  profiles:
+    active:
+#      - dev
+#      - mysql
+      - ${SCOLARITE_RUN_ENV:dev}
+      - ${SCOLARITE_DB_ENV:mysql}
+server:
+  port: 8090
+
+scolarite:
+  responsable:
+    prenom: Madame
+    nom: Daillo
+    email: mdiallo@ept.sn
+
+# Paramètres de génération automatique configurables par variables d'environnement
+tests:
+  nbEtudiants: ${NB_ETUDIANTS:${nbEtudiants:100}}
+  tauxHomme: ${TAUX_HOMME:${tauxHomme:0.45}}
+  tauxSenegalais: ${TAUX_SENEGALAIS:${tauxSenegalais:0.97}}
+
+logging:
+  level:
+    root: warn
+    sn:
+      edu:
+        ept: trace

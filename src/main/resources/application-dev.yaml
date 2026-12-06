@@ -1,0 +1,19 @@
+
+#    tests:
+#      nbEtudiants: 100
+#
+#    reponsable:
+#      prenom: Bamba
+#      nom: Fall
+#      email: bfall@ept.sn
+
+tests:
+  nbEtudiants: ${NB_ETUDIANTS:${nbEtudiants:100}}
+  tauxHomme: ${TAUX_HOMME:${tauxHomme:0.45}}
+  tauxSenegalais: ${TAUX_SENEGALAIS:${tauxSenegalais:0.97}}
+
+scolarite:
+  responsable:
+    prenom: Bamba
+    nom: Fall
+    email: bfall@ept.sn

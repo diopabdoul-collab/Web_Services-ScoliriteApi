@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:scolarite;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+tests:
+#  nbEtudiants: 100
+  nbEtudiants: ${NB_ETUDIANTS:${nbEtudiants:100}}
+  tauxHomme: ${TAUX_HOMME:${tauxHomme:0.45}}
+  tauxSenegalais: ${TAUX_SENEGALAIS:${tauxSenegalais:0.97}}
